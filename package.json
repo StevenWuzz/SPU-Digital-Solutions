@@ -1,0 +1,17 @@
+{
+  "name": "spu-digital-solutions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SPU Digital Solutions corporate website",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
