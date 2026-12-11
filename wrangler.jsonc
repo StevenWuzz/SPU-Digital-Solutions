@@ -1,0 +1,9 @@
+{
+  "name": "spu-digital-solutions",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
