@@ -5,6 +5,33 @@
   const workflow = document.querySelector('[data-workflow]');
   const consolePanel = document.querySelector('[data-validation]');
 
+  const capStage = document.querySelector('[data-capability-stage]');
+  if (capStage) {
+    const details = Array.from(document.querySelectorAll('[data-cap]'));
+    const views = Array.from(capStage.querySelectorAll('[data-cap-view]'));
+    const title = capStage.querySelector('[data-cap-title]');
+    const labels = [["Workflow automation","Software architecture","Document intelligence","Data engineering","Engineering enablement"],["Otomasi alur kerja","Arsitektur software","Inteligensi dokumen","Rekayasa data","Pengembangan tim"]][document.documentElement.lang === 'id' ? 1 : 0];
+    const counter = capStage.querySelector('[data-cap-counter]');
+    const index = capStage.querySelector('.cap-stage-index');
+    const ticks = Array.from(capStage.querySelectorAll('.cap-stage-progress i'));
+    let active = 0;
+    const show = n => {
+      if (n === active) return;
+      active = n;
+      capStage.dataset.active = n;
+      views.forEach((v,i) => { v.hidden = i !== n; });
+      ticks.forEach((v,i) => v.classList.toggle('active',i === n));
+      title.textContent = labels[n];
+      counter.textContent = String(n+1).padStart(2,'0') + ' / 05';
+      index.textContent = '/0.' + (n+1);
+    };
+    details.forEach((item,i) => item.addEventListener('toggle', () => {
+      if (item.open) { details.forEach((other,j) => { if (j !== i) other.open = false; }); show(i); }
+    }));
+    const opened = details.findIndex(v => v.open);
+    if (opened > 0) show(opened);
+  }
+
   if (workflow) {
     const switcher = workflow.querySelector('.scenario-switch');
     const tabs = Array.from(workflow.querySelectorAll('[data-scenario]'));
@@ -63,6 +90,15 @@
   }
 
   if (consolePanel) {
+    const instrument = consolePanel.closest('[data-lab-instrument]');
+    const phase = instrument?.querySelector('[data-lab-phase]');
+    const phaseLabels = document.documentElement.lang === 'id' ? ['Siap','Selesai'] : ['Ready','Complete'];
+    function setPhase(complete) {
+      if (!instrument) return;
+      instrument.dataset.labState = complete ? 'complete' : 'ready';
+      if (phase) phase.textContent = phaseLabels[complete ? 1 : 0];
+    }
+    setPhase(false);
     const messages = consolePanel.dataset;
     const rows = Array.from(consolePanel.querySelectorAll('tbody tr')).map(row => ({
       element: row,
@@ -106,6 +142,7 @@
       issueFilter.disabled = issueCount === 0;
       filterRows(false);
       consolePanel.classList.add('is-validated');
+      setPhase(true);
     });
     reset.addEventListener('click', () => {
       rows.forEach(({ element, result }) => {
@@ -121,6 +158,7 @@
       reset.disabled = true;
       issueFilter.disabled = true;
       consolePanel.classList.remove('is-validated');
+      setPhase(false);
     });
     filters.forEach(button => {
       button.addEventListener('click', () => filterRows(button.dataset.filter === 'issues'));
@@ -144,6 +182,7 @@
       { element: document.querySelector('[data-artwork]'), property: '--art-offset', from: -1, to: 1 },
       { element: document.querySelector('[data-delivery]'), property: '--delivery-progress', from: 0, to: 1 },
       { element: document.querySelector('[data-contact-art]'), property: '--contact-offset', from: -1, to: 1 },
+      { element: document.querySelector('[data-delivery-art]'), property: '--art-progress', from: 0, to: 1 },
     ].filter(track => track.element);
     const visible = new Set();
     let frame = 0;
@@ -157,6 +196,11 @@
         const distance = (window.innerHeight * .88 - rect.top) / (window.innerHeight * .63 + rect.height * .35);
         const progress = Math.min(1, Math.max(0, distance));
         element.style.setProperty(track.property, (track.from + (track.to - track.from) * progress).toFixed(3));
+        if (element.hasAttribute('data-delivery-art')) {
+          element.classList.add('is-tracking');
+          element.querySelectorAll('[data-delivery-stage]').forEach((node,i) => node.classList.toggle('is-current', progress >= i / 3));
+        }
+        if (element.hasAttribute('data-contact-art')) element.style.setProperty('--contact-progress',progress.toFixed(3));
       });
     }
     function scheduleTracks() {
