@@ -326,6 +326,7 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
   align-items: center;
   flex: none;
 }
+.mark-toronto { background: #082345; padding: .32rem; }
 .mark-aws { width: 2.65rem; }
 .mark-borealis {
   background: #183a2f;
@@ -384,7 +385,7 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
   grid-template-columns: minmax(7.5rem, .35fr) minmax(0, 1fr) auto;
   gap: 1rem 2rem;
   align-items: start;
-  padding-block: 1.6rem 0;
+  padding: 1.6rem clamp(1rem, 2.5vw, 2rem);
   margin-top: clamp(2rem, 4vw, 4.5rem);
   border-top: 1px solid #aab5ae;
 }
