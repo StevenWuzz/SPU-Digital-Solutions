@@ -26,3 +26,5 @@
 @media(max-width:1160px){.scene-meta{top:132px}.cinema-chapter{padding-top:165px}.credential-logo{width:48px}}
 @media(max-width:760px){.cinematic-stage{min-height:0}.cinema-shade{background:linear-gradient(0deg,rgba(10,12,14,.88),rgba(10,12,14,.15) 65%,rgba(10,12,14,.65))}.scene-meta{top:100px}.cinema-chapter{padding:135px 0 80px;min-height:100svh}.cinema-top,.story-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:24px}.cinema-intro{text-align:left;font-size:18px;max-width:310px}.cinema-bottom h1,.cinema-bottom h2{font-size:clamp(43px,10vw,72px)}.cinema-layout{gap:44px}.cinema-actions{gap:18px}.cinema-footer{bottom:18px}.experience{grid-template-columns:1fr}.experience .credential{padding:20px}.credential-logo{width:66px}}
 @media(prefers-reduced-motion:reduce){.cinematic-stage{position:relative;height:340px;margin-bottom:0}.cinema-chapter{min-height:0;padding:45px 0 60px}.scene-meta{top:20px}.cinema-layout{gap:35px}.cinematic .cinema-top{flex-wrap:wrap}.cinema-shade{background:#16191d40}.cinema-footer{bottom:16px}}
+
+.credential-logo[hidden]{display:none!important}
