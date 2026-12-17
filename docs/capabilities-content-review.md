@@ -7,3 +7,5 @@ Keep five service categories. Use recognized names and explain benefits in every
 Each capability includes an original detailed SVG with sample records, a four-step sequence, highlighted current stage and moving signals. These are explanatory simulations, not a live system. The real sample validation Lab remains intact. Motion is visibility-aware and stops when the tab is hidden; pause/replay controls and reduced-motion fallback included. All prose and interface text localized, except standard technical terms and professional titles.
 
 Full bilingual copy reviewed, including opening, applications, Lab instructions, credentials, delivery, product research and contact. Former employer disclaimer restored. No logo assets changed, no DNS or CSP changes, no new dependencies. Browser rendering, device performance, logo appearance and final copy approval remain pending.
+
+A second distinct technical study per capability adds a branching approval route, application service connections, invoice comparison, data charts, or test feedback. Motion advances the relevant phase and pauses on request or when offscreen. Sample illustrations do not process client data.
