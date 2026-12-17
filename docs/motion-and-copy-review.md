@@ -1,0 +1,7 @@
+# Motion and copy review
+
+Reference: user supplied intelligent-operations.html. Its fixed video background is driven by smoothed scroll progress. This implementation uses an original perspective-rendered Canvas scene with a continuously eased camera, light rails, signal paths and a network transition. It does not reuse the source video, portraits or copy. The scene is a conceptual illustration, not product footage. White editorial content follows the dark cinematic opening. Reduced motion renders a static scene. No external runtime libraries.
+
+Both language versions rewritten for brevity and natural phrasing. No dash or semicolon punctuation in visible prose. Preserve original contact channels, experience roles, educational credential, capabilities and illustrative use cases. Former employer marks and university mark reference the original SPU website's existing image URLs; no new logo artwork or trademarks fabricated. The image host could not be independently reached from the editing environment, so verify all five logos visually, especially Borealis AI, before launch. CSP img-src allows only the existing SPU image origin in addition to self. Text remains visible if image requests fail. No email, DNS, preview configuration or production changes.
+
+Review: scroll animation reverses naturally, mobile scene and menu, reduced motion, logo appearance and correct identities, contact links, contrast and content in both languages. Actual browser/device and network performance tests pending.
