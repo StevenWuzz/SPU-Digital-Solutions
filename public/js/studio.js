@@ -10,26 +10,59 @@
     const details = Array.from(document.querySelectorAll('[data-cap]'));
     const views = Array.from(capStage.querySelectorAll('[data-cap-view]'));
     const title = capStage.querySelector('[data-cap-title]');
-    const labels = [["Workflow automation","Software architecture","Document intelligence","Data engineering","Engineering enablement"],["Otomasi alur kerja","Arsitektur software","Inteligensi dokumen","Rekayasa data","Pengembangan tim"]][document.documentElement.lang === 'id' ? 1 : 0];
     const counter = capStage.querySelector('[data-cap-counter]');
     const index = capStage.querySelector('.cap-stage-index');
     const ticks = Array.from(capStage.querySelectorAll('.cap-stage-progress i'));
-    let active = 0;
-    const show = n => {
-      if (n === active) return;
-      active = n;
-      capStage.dataset.active = n;
-      views.forEach((v,i) => { v.hidden = i !== n; });
-      ticks.forEach((v,i) => v.classList.toggle('active',i === n));
-      title.textContent = labels[n];
-      counter.textContent = String(n+1).padStart(2,'0') + ' / 05';
-      index.textContent = '/0.' + (n+1);
-    };
+    const controls = capStage.querySelector('.op-controls');
+    const play = controls.querySelector('[data-op-play]');
+    const replay = controls.querySelector('[data-op-replay]');
+    const readout = controls.querySelector('[data-op-step]');
+    let active = 0, phase = 0, timer = 0, visible = false, playing = !motion.matches;
+    function setPhase(n) {
+      phase = n;
+      capStage.dataset.phase = String(n);
+      readout.textContent = String(n + 1).padStart(2, '0');
+    }
+    function sync() {
+      if (timer) { clearInterval(timer); timer = 0; }
+      const running = visible && playing && !motion.matches && !document.hidden;
+      capStage.dataset.motion = motion.matches ? 'off' : 'on';
+      capStage.classList.toggle('is-playing', running);
+      controls.hidden = motion.matches;
+      play.textContent = playing ? capStage.dataset.pause : capStage.dataset.play;
+      if (running) timer = setInterval(() => setPhase((phase + 1) % 4), 2200);
+    }
+    function show(n) {
+      if (n !== active) {
+        active = n;
+        capStage.dataset.active = String(n);
+        views.forEach((v,i) => { v.hidden = i !== n; });
+        ticks.forEach((v,i) => v.classList.toggle('active',i === n));
+        title.textContent = views[n].dataset.caption;
+        counter.textContent = String(n+1).padStart(2,'0') + ' / 05';
+        index.textContent = '/0.' + (n+1);
+      }
+      setPhase(0);
+      sync();
+    }
     details.forEach((item,i) => item.addEventListener('toggle', () => {
-      if (item.open) { details.forEach((other,j) => { if (j !== i) other.open = false; }); show(i); }
+      if (item.open) {
+        details.forEach((other,j) => { if (j !== i) other.open = false; });
+        show(i);
+      }
     }));
+    play.addEventListener('click', () => { playing = !playing; sync(); });
+    replay.addEventListener('click', () => { setPhase(0); sync(); });
+    motion.addEventListener('change', () => { playing = !motion.matches; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        sync();
+      }, { threshold: .12 }).observe(capStage);
+    }
     const opened = details.findIndex(v => v.open);
-    if (opened > 0) show(opened);
+    show(Math.max(0, opened));
   }
 
   if (workflow) {
