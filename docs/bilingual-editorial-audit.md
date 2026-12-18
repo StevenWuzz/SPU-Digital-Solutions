@@ -1,0 +1,3 @@
+# Bilingual editorial audit
+
+US English spelling and serial commas; Indonesian natural business language and enumeration punctuation. Preserve official credential titles and service scope. Clarify that sample validation checks only two conditions. Remove unverified Borealis image temporarily and use a neutral text identifier; historical logo still needs authentic image asset. RBC announced transition October 17, 2024: https://rbcborealis.com/news/unveiling-rbc-borealis/. Existing legal footer and contact links retained pending owner confirmation. No animation or JS changes. Browser preview not verified.
