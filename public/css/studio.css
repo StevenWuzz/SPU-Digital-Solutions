@@ -540,4 +540,19 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
 @media(prefers-reduced-motion:reduce){.op-detail-bar{transform:none!important;opacity:1!important}.op-doc-confirm{opacity:1!important}.op-check{stroke-dashoffset:0!important}}
 
 /* Neutral text identifier until the authentic historical logo is available. */
-.borealis-text-mark{font:600 12px/1.3 var(--sans);letter-spacing:.04em;color:#1e2124;text-align:center}.credential-mark.mark-borealis{background:transparent;filter:none}
+/* Original Borealis AI mark, supplied by RBC in its October 2020 press release. */
+.credential-mark.mark-borealis{background:transparent;filter:none;padding:0;height:100px;justify-content:center}
+.credential-mark.mark-borealis .credential-logo{object-fit:contain;width:100%;height:100%}
+@media(max-width:475px){.credential-mark.mark-borealis{height:86px;max-width:85px}}
+/* The diagrams use labels and active dots rather than decorative indices. */
+.op-step-dot{fill:#dce4e8}
+.op-phases li .phase-dot{width:6px;height:6px;border-radius:50%;background:#89959f;display:inline-block;flex:none;align-self:center}
+.op-showcase[data-phase="0"] [data-phase-step="0"] .phase-dot,.op-showcase[data-phase="1"] [data-phase-step="1"] .phase-dot,.op-showcase[data-phase="2"] [data-phase-step="2"] .phase-dot,.op-showcase[data-phase="3"] [data-phase-step="3"] .phase-dot{background:#f4f6f8;box-shadow:0 0 0 3px #8695a45c}
+.delivery h3{margin-top:0}
+
+
+/* A two-column headline and introduction keep the case-study disclaimer readable. */
+.applications .studio-heading{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:0 36px}
+.applications .studio-heading .studio-label{grid-column:1/-1}
+.applications .studio-heading .studio-intro{margin-bottom:0}
+@media(max-width:720px){.applications .studio-heading{display:block}}
