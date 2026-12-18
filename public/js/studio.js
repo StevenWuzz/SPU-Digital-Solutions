@@ -10,18 +10,14 @@
     const details = Array.from(document.querySelectorAll('[data-cap]'));
     const views = Array.from(capStage.querySelectorAll('[data-cap-view]'));
     const title = capStage.querySelector('[data-cap-title]');
-    const counter = capStage.querySelector('[data-cap-counter]');
-    const index = capStage.querySelector('.cap-stage-index');
     const ticks = Array.from(capStage.querySelectorAll('.cap-stage-progress i'));
     const controls = capStage.querySelector('.op-controls');
     const play = controls.querySelector('[data-op-play]');
     const replay = controls.querySelector('[data-op-replay]');
-    const readout = controls.querySelector('[data-op-step]');
     let active = 0, phase = 0, timer = 0, visible = false, playing = !motion.matches;
     function setPhase(n) {
       phase = n;
       capStage.dataset.phase = String(n);
-      readout.textContent = String(n + 1).padStart(2, '0');
     }
     function sync() {
       if (timer) { clearInterval(timer); timer = 0; }
@@ -39,8 +35,6 @@
         views.forEach((v,i) => { v.hidden = i !== n; });
         ticks.forEach((v,i) => v.classList.toggle('active',i === n));
         title.textContent = views[n].dataset.caption;
-        counter.textContent = String(n+1).padStart(2,'0') + ' / 05';
-        index.textContent = '/0.' + (n+1);
       }
       setPhase(0);
       sync();
@@ -252,3 +246,4 @@
     motion.addEventListener('change', scheduleTracks);
   }
 })();
+
