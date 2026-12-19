@@ -18,11 +18,34 @@ const server=http.createServer((req,res)=>{
  for(const lang of ['', '/id']){
   await page.goto(url+lang+'/');await page.locator('.scenario-switch').waitFor();
   const tabs=page.locator('[data-scenario]');assert.equal(await tabs.count(),8);
-  for(let i=0;i<8;i++){await tabs.nth(i).click();const panel=page.locator('[data-panel="'+i+'"]');assert(await panel.isVisible());assert.equal(await panel.locator('.case-detail').count(),3);assert((await panel.locator('.case-lab-link').getAttribute('href')).startsWith(lang+'/lab/#'));}
+  for(let i=0;i<8;i++){
+   await tabs.nth(i).click();
+   const panel=page.locator('[data-panel="'+i+'"]'),details=panel.locator('.case-more');
+   assert(await panel.isVisible());assert(await panel.locator('.case-visual').isVisible());
+   assert.equal(await panel.locator('.case-flow-step').count(),3);
+   assert(await panel.locator('.case-benefit').isVisible());
+   assert.equal(await panel.locator('.case-detail').count(),3);
+   assert.equal(await details.evaluate(el=>el.open),false);
+   assert.equal(await panel.locator('.case-detail').first().isVisible(),false);
+   await details.locator('summary').click();assert(await panel.locator('.case-detail').first().isVisible());
+   await details.locator('summary').click();assert.equal(await details.evaluate(el=>el.open),false);
+   assert((await panel.locator('.case-lab-link').getAttribute('href')).startsWith(lang+'/lab/#'));
+   assert.equal(await panel.locator('.case-discuss-link').getAttribute('href'),'#contact');
+  }
+  await tabs.nth(7).focus();await page.keyboard.press('Home');assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');await page.keyboard.press('ArrowRight');assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true');
+  for(const width of [320,390,768,1440]){
+   await page.setViewportSize({width,height:900});
+   for(let i=0;i<8;i++){
+    await tabs.nth(i).click();const panel=page.locator('[data-panel="'+i+'"]');
+    const bounds=await panel.evaluate(el=>({document:document.documentElement.scrollWidth,viewport:innerWidth,panel:el.scrollWidth,panelWidth:el.clientWidth,visual:el.querySelector('.case-visual').scrollWidth,visualWidth:el.querySelector('.case-visual').clientWidth}));
+    assert(bounds.document<=bounds.viewport+1&&bounds.panel<=bounds.panelWidth+1&&bounds.visual<=bounds.visualWidth+1,lang+' '+width+' '+i+' '+JSON.stringify(bounds));
+   }
+  }
+  await page.setViewportSize({width:1440,height:1000});
   await page.locator('.run-sample').click();assert.equal(await page.locator('[data-total="valid"]').innerText(),'3');assert.equal(await page.locator('[data-total="issues"]').innerText(),'3');
   await page.locator('[data-filter="issues"]').click();assert.equal(await page.locator('.sample-table tbody tr:visible').count(),3);await page.locator('.reset-sample').click();
   await tabs.nth(0).click();await page.locator('#applications').scrollIntoViewIfNeeded();
-  console.log('Homepage',lang||'en',': 8 cases, links, sales validation and filtering passed');
+  console.log('Homepage',lang||'en',': 8 visual cases, disclosure, keyboard, four responsive widths, links, sales validation and filtering passed');
  }
  await page.goto(url+'/lab/#reconciliation');const root=page.locator('#spu-operations-lab'),data=n=>page.locator('[data-lab="'+n+'"]'),button=n=>page.getByRole('button',{name:n,exact:true});
  const ready=async p=>{await p.locator('[data-lab="interactive"]').waitFor();await p.waitForFunction(()=>document.querySelector('#spu-operations-lab').dataset.storage==='ready');};
