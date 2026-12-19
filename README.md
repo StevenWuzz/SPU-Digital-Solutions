@@ -17,13 +17,13 @@ Corporate website and interactive Engineering Lab for SPU Digital Solutions, hos
 Use Node.js 22 or newer supported LTS and npm.
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm test
 npm run check
 ```
 
-Open the local address printed by Wrangler. Visit both `/lab/` and `/id/lab/`. The check command performs a deployment dry run, not a production deployment. If a lockfile exists, subsequent installs can use `npm ci`.
+Open the local address printed by Wrangler. Visit both `/lab/` and `/id/lab/`. The check command performs a deployment dry run, not a production deployment. The committed `package-lock.json` pins the dependency tree for repeatable installs and audits.
 
 ## Cloudflare Workers Builds
 
