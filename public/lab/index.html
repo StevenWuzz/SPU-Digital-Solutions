@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Engineering Lab | SPU Digital Solutions</title><meta name="description" content="Try interactive software demonstrations using sample business records.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://spudigital.com/lab/">
+<link rel="alternate" hreflang="en" href="https://spudigital.com/lab/">
+<link rel="alternate" hreflang="id" href="https://spudigital.com/id/lab/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/engineering-lab.css">
+<script src="/js/engineering-lab.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header lab-page-header"><div class="wrap head-inner">
+<a class="brand" href="/"><strong>SPU</strong><span>Digital Solutions<small>SENTRA PRIMA UTAMA</small></span></a>
+<nav class="lab-page-links" aria-label="Page navigation"><a href="/">Back to website</a><a href="/id/lab/" lang="id">Bahasa Indonesia</a><a href="/#contact">Discuss a project</a></nav>
+</div></header>
+<main id="main" class="wrap lab-page">
+<div class="lab-page-intro"><h1>Engineering Lab</h1><div><p>Explore working examples of sales reporting, inventory, employee records, approvals, device events and applied AI. Use invented records only. Demo data is stored in this browser when available.</p></div></div>
+<div id="spu-digital-solutions"><div class="lab" id="spu-operations-lab" aria-label="SPU Engineering Lab demonstration">
+      <div class="lab-head"><strong>Business operations</strong><small>Sample data</small></div>
+      <div class="lab-fallback" data-lab="fallback"><p><strong>Business Operations Dashboard</strong></p><p>This demonstration calculates operational metrics from sample records, checks CSV input for errors and exports reviewable reports. Interactive controls require JavaScript. If the dashboard does not load, check whether JavaScript is enabled and refresh the page.</p><p>This demonstration uses invented records.</p></div>
+      <div data-lab="interactive" hidden>
+        <div class="lab-body"><nav class="lab-nav" aria-label="Engineering Lab modules">
+          <button type="button" data-view="Overview" aria-pressed="true">Overview</button><button type="button" data-view="Sales" aria-pressed="false">Sales</button><button type="button" data-view="Inventory" aria-pressed="false">Inventory</button><button type="button" data-view="Workforce" aria-pressed="false">Workforce</button><button type="button" data-view="Reports" aria-pressed="false">Data Engineering</button><button type="button" data-view="Workflows" aria-pressed="false">Workflows</button><button type="button" data-view="Integrations" aria-pressed="false">Integrations</button><button type="button" data-view="AI Intelligence" aria-pressed="false">Applied AI &amp; ML Lab</button><button type="button" data-view="Access Control" aria-pressed="false">Access Control</button><button type="button" data-view="System Monitor" aria-pressed="false">System Monitor</button>
+        </nav><div class="lab-main">
+          <h3 data-lab="heading">Operational overview</h3>
+          <p class="lab-note" data-lab="context"></p><p class="lab-status" data-lab="status" role="status" aria-live="polite"></p><div data-lab="base"><div class="lab-controls"><label>Branch <select data-lab="branch" aria-label="Filter by branch"></select></label><label>Reporting period <select data-lab="period" aria-label="Filter by reporting period"></select></label></div>
+          <div class="lab-kpis" data-lab="kpis" aria-live="polite"></div>
+          <div class="lab-chart"><h4 data-lab="chartTitle"></h4><div data-lab="chart"></div></div>
+          <p class="lab-table-title" data-lab="tableTitle"></p><div class="lab-table-wrap" tabindex="0" role="region" aria-label="Scrollable records table"><table><thead data-lab="thead"></thead><tbody data-lab="tbody"></tbody></table></div>
+          <p class="lab-note" data-lab="tableNote"></p>
+          <p class="lab-note">CSV exports prefix formula-like cells with TEXT: and alter those values for safety.</p><div class="lab-actions"><button type="button" class="lab-primary" data-action="export">Export current view (CSV)</button><button type="button" data-action="exceptions">Export sales exceptions (CSV)</button></div>
+          <details class="lab-tools"><summary>Import sample sales data</summary><p class="lab-note">Download the sample, edit it with invented records, then import it. Use synthetic data only; no customer, employee or financial information. This lab reads and stores demo records in your browser when local storage is available. The import does not send your CSV to a server.</p><p class="lab-note">Required columns (in order): <code>order_id,date,branch,product,quantity,unit_price,status</code>. Date: YYYY-MM-DD; quantity: 1–10,000; price: whole IDR (0–100,000,000); status: completed or pending. Duplicate IDs are rejected after the first valid record. Up to 1 MB / 5,000 records.</p><div class="lab-actions"><button type="button" data-action="sample">Download sample CSV</button><button type="button" data-action="reset">Restore sample dataset</button></div><label>Choose synthetic CSV <input type="file" accept=".csv,text/csv" data-lab="file"></label></details><div data-lab="related" class="lab-extra"></div></div><div data-lab="advanced" class="lab-extra" hidden></div>
+        </div></div><div class="lab-bottom">Roles and device events are simulated. The lab has no backend or server-enforced authentication and does not connect to physical hardware.</div>
+      </div>
+    </div></div>
+<div class="lab-page-actions"><a class="studio-link" href="/#capabilities">Explore our services</a><a class="button" href="/#contact">Discuss a project <span aria-hidden="true">↗</span></a></div>
+</main>
+<footer class="footer"><div class="wrap"><div><strong>SPU Digital Solutions</strong><p>PT. Sentra Prima Utama Expertindo, Surabaya, Indonesia</p></div><a href="https://www.spu.co.id/">SPU corporate website</a></div></footer>
+</body>
+</html>
