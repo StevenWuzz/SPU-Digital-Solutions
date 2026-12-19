@@ -556,3 +556,18 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
 .applications .studio-heading .studio-label{grid-column:1/-1}
 .applications .studio-heading .studio-intro{margin-bottom:0}
 @media(max-width:720px){.applications .studio-heading{display:block}}
+
+.case-example{margin:clamp(18px,4vw,52px) 8px;font-size:clamp(15px,1.4vw,20px);line-height:1.4}
+.case-example strong{font-size:1.25em;font-weight:500}
+.case-example dl{margin:20px 0 0}
+.case-example dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;padding:14px 0;border-top:1px solid #515b63;color:#ced7dc}
+.case-example dd{margin:0 0 0 auto;color:#fff;font-variant-numeric:tabular-nums}
+.case-example dl div:last-child{border-color:#95bbaa;color:#bce5d2}
+@media(prefers-reduced-motion:no-preference){
+.panel-animate .case-example dl div{animation:case-row .45s ease both}
+.case-example [data-order="2"]{animation-delay:.14s!important}
+.case-example [data-order="4"]{animation-delay:.28s!important}
+.case-example [data-order="6"]{animation-delay:.42s!important}
+.case-example [data-order="8"]{animation-delay:.56s!important}
+}
+@keyframes case-row{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
