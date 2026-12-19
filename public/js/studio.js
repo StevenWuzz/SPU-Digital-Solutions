@@ -130,6 +130,7 @@
     const rows = Array.from(consolePanel.querySelectorAll('tbody tr')).map(row => ({
       element: row,
       amount: row.querySelector('[data-amount]').dataset.amount,
+      reference: row.querySelector('th').textContent.trim(),
       result: row.querySelector('.sample-result'),
     }));
     const run = consolePanel.querySelector('.run-sample');
@@ -154,8 +155,11 @@
 
     run.addEventListener('click', () => {
       issueCount = 0;
-      rows.forEach(({ element, amount, result }) => {
-        const validation = amount === '' ? 'missing' : Number(amount) > 0 ? 'valid' : 'positive';
+      const seen = new Set();
+      rows.forEach(({ element, amount, reference, result }) => {
+        const validAmount = /^\d+$/.test(amount) && Number.isSafeInteger(Number(amount)) && Number(amount) > 0;
+        const validation = amount === '' ? 'missing' : !validAmount ? 'positive' : seen.has(reference) ? 'duplicate' : 'valid';
+        if (validation === 'valid') seen.add(reference);
         const isValid = validation === 'valid';
         if (!isValid) issueCount += 1;
         result.textContent = messages[validation];
@@ -177,8 +181,8 @@
         result.textContent = messages.waiting;
       });
       issueCount = 0;
-      validTotal.textContent = '·';
-      issueTotal.textContent = '·';
+      validTotal.textContent = '—';
+      issueTotal.textContent = '—';
       status.textContent = messages.ready;
       filterRows(false);
       run.focus();

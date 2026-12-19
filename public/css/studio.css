@@ -571,3 +571,29 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
 .case-example [data-order="8"]{animation-delay:.56s!important}
 }
 @keyframes case-row{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* Case studies: a scannable worked example and the business context together. */
+.scenario-switch{grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #c9ccce;border-bottom:0}
+.scenario-switch button,.scenario-switch button:nth-child(n){border:0;border-right:1px solid #d0d2d4;border-bottom:1px solid #d0d2d4}
+.scenario-switch button:nth-child(4n),.scenario-switch button:last-child{border-right:0}
+.workflow-panel{align-items:stretch;min-height:0}
+.workflow-panel[hidden]{display:none}
+.scenario-visual{justify-content:flex-start;padding:clamp(20px,3vw,42px)}
+.scenario-art-top,.scenario-art-label{padding-inline:0}
+.case-example{margin:clamp(24px,4vw,52px) 0}
+.case-example dt{max-width:100%}
+.case-example dd{overflow-wrap:anywhere;text-align:right}
+.scenario-steps{margin-top:auto;padding-top:28px}
+.scenario-steps h4{font:500 16px/1.4 var(--sans);color:#e3e9e5;margin:0}
+.scenario-steps .workflow-route{margin-top:12px;border-color:#515b63}
+.scenario-steps .workflow-node{display:block;border-color:#515b63;padding:13px 0;color:#fff}
+.scenario-steps .workflow-phase{display:block;color:#a8c7b8;margin:0 0 5px}
+.scenario-steps .workflow-node strong{font-size:15px;line-height:1.4;font-weight:400;color:#f3f5f3}
+.scenario-content{justify-content:flex-start}
+.workflow-copy h3{font-size:clamp(28px,3vw,43px);max-width:22ch;margin-bottom:4px}
+.case-detail{padding-top:20px;margin-top:20px;border-top:1px solid #d0d2d4}
+.case-detail h4{font-size:15px;font-weight:600;margin:0 0 8px;color:#253e33}
+.case-detail p{margin:0;font-size:16px;line-height:1.6;color:#414b48;max-width:65ch}
+.case-lab-link{align-self:flex-start;margin-top:24px;font-weight:600}
+@media(max-width:850px){.scenario-switch{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-switch button:nth-child(2n){border-right:0}}
+@media(max-width:720px){.scenario-content{grid-row:1}.scenario-visual{grid-row:2}.case-detail p{font-size:15px}.scenario-steps{margin-top:0}.case-example{margin-block:22px}.case-example dl div{padding:10px 0}}
