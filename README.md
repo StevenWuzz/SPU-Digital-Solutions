@@ -1,12 +1,15 @@
 # SPU Digital Solutions
 
-Standalone corporate website for SPU Digital Solutions, prepared for Cloudflare Workers with Static Assets. The current page is a temporary deployment smoke test, not the migrated production website or Engineering Lab.
+Corporate website and interactive Engineering Lab for SPU Digital Solutions, hosted on Cloudflare Workers with Static Assets. No server-side runtime is required for these demonstrations.
 
 ## Structure
 
-- `public/`: the only directory published to visitors (HTML, CSS, images, static headers and 404 page).
-- `wrangler.jsonc`: assets-only Worker configuration, with no server-side runtime required.
-- `package.json`: pinned Wrangler development dependency and local commands.
+- `public/index.html` and `public/id/index.html`: English and Indonesian corporate pages.
+- `public/lab/index.html` and `public/id/lab/index.html`: standalone Engineering Lab entry pages. The shared demonstration interface is currently in English.
+- `public/css/engineering-lab.css` and `public/js/engineering-lab.js`: shared styles and functional demonstration logic.
+- `public/`: the static asset directory, including shared site assets, headers and 404 page.
+- `wrangler.jsonc`: assets-only Worker configuration.
+- `package.json`: pinned Wrangler dependency and local commands.
 - `.nvmrc`: Node.js 22 baseline.
 
 ## Local development
@@ -19,38 +22,50 @@ npm run dev
 npm run check
 ```
 
-Open the local address printed by Wrangler. The check command performs a deployment dry run, not a production deployment. Commit the npm-generated `package-lock.json` after the first successful install; it is intentionally not fabricated. Subsequent installs can use `npm ci`.
+Open the local address printed by Wrangler. Visit both `/lab/` and `/id/lab/`. The check command performs a deployment dry run, not a production deployment. If a lockfile exists, subsequent installs can use `npm ci`.
 
 ## Cloudflare Workers Builds
 
-Connect this repository to a Worker using the following settings:
+The existing Worker and custom domain are reused. No separate Worker, subdomain or new DNS record is needed for the lab.
 
 | Setting | Value |
 | --- | --- |
-| Project name | spu-digital-solutions |
+| Worker name | spu-digital-solutions |
 | Production branch | main |
 | Root directory | / (repository root) |
 | Build command | Leave empty (no bundling needed) |
 | Deploy command | npx wrangler deploy |
-| Preview command | Keep the Cloudflare default, or use npx wrangler versions upload for version previews |
+| Preview builds | Enable for non-production branches if not already enabled |
 | NODE_VERSION (if required) | 22 |
 
-Cloudflare installs dependencies during its build process. Test the generated workers.dev URL before connecting the custom domain. In Worker Settings > Domains & Routes, add spudigital.com as a Custom Domain once the DNS zone is active. Remove conflicting temporary DNS records if necessary. Configure www separately (e.g. a redirect preserving paths and query strings). Do not modify email MX/TXT records for this deployment.
+Keep the existing working preview command and domain configuration. Do not modify email MX/TXT records. Review the branch preview before merging into main; after merging, check the production build and the live URLs. Preview deployments have their own browser origin and local demo data.
 
-For manual deployment (requires Cloudflare authentication):
+For manual deployment (requires Cloudflare authentication; publishes to production):
 
 ```sh
 npm run deploy
 ```
 
+## Engineering Lab migration
+
+The lab was recovered from the original SPU Digital Solutions page and runs as a standalone static application without its legacy iframe. It preserves all ten modules (Overview, Sales, Inventory, Workforce, Data Engineering, Workflows, Integrations, Applied AI and ML, Access Control, and System Monitor).
+
+Only synthetic records should be entered. The lab is a client-side demonstration, not a hosted enterprise system. Role checks and device events are simulations, the AI examples run locally, and the monitor detects browser API availability rather than benchmarking Web Workers or WebAssembly execution.
+
+The old site and the new site use different origins. IndexedDB records on the legacy origin cannot automatically carry over. The new lab starts with the sample dataset; users can export their synthetic sales CSV in the old lab and import it in the new one if they want to preserve those sales records. The English and Indonesian entry routes on the new origin share browser-local state. Other legacy local state starts fresh. The old page remains intact until the new deployment is verified.
+
 ## Release checklist
 
 - Verify the homepage, stylesheet, favicon and an unknown URL (404).
-- Confirm HTTPS and canonical-domain redirect.
-- Migrate the final standalone website and remove its temporary noindex meta tag only when approved for public launch.
-- Review the strict temporary Content Security Policy before adding scripts, analytics, forms or external resources.
-- Keep Engineering Lab as a separate deployment at lab.spudigital.com; test WASM, Workers and origin-specific storage after migration.
-- Do not commit credentials, private client data, or API secrets. This repository is currently public; `private: true` in package.json prevents npm publication, not GitHub visibility.
+- Confirm HTTPS and the custom domain; keep the existing indexing policy unless intentionally changed.
+- Open the lab from both corporate homepages and confirm page navigation, language links and return links.
+- Visit all ten modules. Filter the sales data, export the sample CSV, import a synthetic CSV, and inspect rejected records.
+- Create and approve a simulated purchase request using the appropriate demo role. Generate a device event and replay it to verify duplicate detection.
+- Exercise forecasting, classification, anomaly detection and document retrieval; verify role simulation and browser diagnostics.
+- Refresh the page and verify that local demo data persists where IndexedDB is available. Reset sample records after testing.
+- Verify the lab on phone and desktop. Check the browser console for script and Content Security Policy errors.
+- Check that the new paths load on the production custom domain after deployment. Only then consider replacing the legacy lab entry point with a link to the new site.
+- Do not commit credentials, private client data or API secrets. The repository is public.
 
 ## References
 
