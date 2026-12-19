@@ -29,3 +29,27 @@ test('restore reconstructs totals rather than trusting stored amounts and ignore
 test('restore rejects malformed sales, impossible workflow decisions, duplicated events and invalid revision',()=>{const request={id:'PR-1',position:0,branch:a.inventory[0].branch,product:a.inventory[0].product,quantity:11,status:'Approved',requester:'Operator',decision:'Approver'},event={event_id:'EV-2',device_id:'DEMO-GATE-01',badge:'EMP-11',kind:'entry',occurred:'2026-01-01T00:00:00.000Z'};let x=state();x.state={requests:[request],events:[event],history:[],next:3};assert.equal(a.restoreSnapshot(x).state.requests[0].quantity,11);for(const mutate of [y=>y.sales.accepted[0].branch='*',y=>y.state.requests[0].quantity=99,y=>y.state.requests[0].decision='Operator',y=>y.state.events.push({...event}),y=>y.state.next=1,y=>y.revision=-1,y=>y.state.requests[0].branch='Other']){const z=structuredClone(x);mutate(z);assert.throws(()=>a.restoreSnapshot(z));}});
 test('v1 migration preserves valid sales and starts revised simulations fresh',()=>{const x=state();x.version=1;delete x.revision;x.state.requests=[{id:'old'}];const r=a.restoreSnapshot(x);assert.equal(r.sales.accepted.length,72);assert.equal(r.state.requests.length,0);assert.equal(r.legacy,true);});
 test('grouping uses Map so prototype-looking names are ordinary labels',()=>{const result=a.grouped([{branch:'__proto__',amount:1},{branch:'constructor',amount:2}],'branch',r=>r.amount);assert.equal(result.length,2);assert.equal(result[0][0],'constructor');});
+
+test('public worked examples stay consistent with the lab sample datasets in both languages',()=>{
+ const recon=a.reconcile(a.reconciliationSales,a.reconciliationBank);
+ const categories=['Matched','Amount mismatch','Duplicate reference'].map(x=>recon.filter(row=>row.result===x).length);
+ assert.deepEqual(categories,[2,1,2]);
+ assert.equal(recon.filter(row=>['Sales only','Bank only'].includes(row.result)).length,2);
+ const item=a.inventory.find(row=>row.branch==='Surabaya'&&row.product==='Control panel');
+ assert.equal(item.stock,26);assert.equal(item.counted,24);
+ const week=plain(a.forecastSeries.slice(-7));
+ const backtest=a.forecastBacktest(a.forecastSeries);
+ assert.equal(backtest[0].n,34);
+ const extract=(s,i)=>s.match(new RegExp('<figure class="case-visual case-visual-'+i+'">[\\s\\S]*?</figure>'))[0];
+ for(const file of ['index.html','id/index.html']){
+  const s=fs.readFileSync(path.join(__dirname,'../public',file),'utf8');
+  assert(extract(s,0).includes('>2 / 7<'));
+  assert.match(extract(s,1),/>26 units?</);assert.match(extract(s,1),/>24 units?</);
+  assert.match(extract(s,4),/>4 \/ 4</);
+  assert.match(extract(s,5),/>72</);assert.match(extract(s,5),/>4</);
+  const values=[...extract(s,7).matchAll(/case-day day-v\d+[^"]*"><strong>(\d+)<\/strong>/g)].map(m=>Number(m[1]));
+  assert.deepEqual(values,week);
+  assert.match(extract(s,7),/34 (past predictions|perkiraan historis)/);
+  assert.match(extract(s,6),/is-suggested.*?<strong>(Finance|Keuangan)<\/strong>/);
+ }
+});

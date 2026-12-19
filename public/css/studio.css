@@ -753,3 +753,35 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
  .case-equation .case-tile .case-caption{font-size:10px}
  .case-stock-legend{gap:5px}
 }
+
+/* Compact verification details: meaningful, legible rows rather than more prose. */
+.case-checks{border-top:1px solid var(--case-rule);padding-top:11px;display:grid;gap:0}
+.case-checks h5,.case-week h5{font-size:13px;line-height:1.35;font-weight:500;color:#e0e9e5;margin:0 0 8px}
+.case-check-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid #51616680;font-size:12px;line-height:1.4;color:#d0ddda}
+.case-check-row:last-child{border-bottom:0}
+.case-check-row strong{font-weight:500;color:#f2f6f3;text-align:right;font-variant-numeric:tabular-nums}
+.case-check-row.is-good strong{color:#b6e3ce}
+.case-check-row.is-warn strong{color:#f1d2a7}
+.case-routing-action{display:grid;gap:4px;padding:11px 13px;border:1px solid #6b9180;background:#293e35}
+.case-routing-action span{font-size:12px;color:#b6e3ce}
+.case-routing-action strong{font-size:15px;font-weight:500;line-height:1.4}
+.case-week-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:7px}
+.case-day{display:grid;grid-template-rows:auto 68px auto;gap:5px;text-align:center;font-size:11px;color:#cbd7d5}
+.case-day strong{font-size:13px;color:#f1f6f3;font-weight:500;font-variant-numeric:tabular-nums}
+.case-day-track{display:flex;align-items:end;justify-content:center;background:#344247;border-bottom:1px solid #6c827c}
+.case-day-track span{display:block;width:100%;height:var(--bar);background:#779b8e;transform-origin:bottom}
+.case-day.day-highlight .case-day-track span{background:#a3d7bc}
+.day-v27{--bar:67.5%}.day-v29{--bar:72.5%}.day-v34{--bar:85%}.day-v36{--bar:90%}.day-v16{--bar:40%}.day-v10{--bar:25%}
+.bar-stock-expected{width:68.421053%}
+.bar-stock-actual{width:63.157895%}
+@keyframes case-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:no-preference){.case-panel.panel-animate .case-day-track span{animation:case-rise .6s .12s var(--ease) both}}
+/* Keep extended diagrams and accompanying explanation balanced on larger screens. */
+@media(min-width:1000px){.case-panel-content{gap:18px}.case-flow-step{padding-bottom:15px}}
+@media(max-width:360px){.case-check-row{gap:8px}.case-week-chart{gap:4px}.case-day{font-size:10px;grid-template-rows:auto 58px auto}}
+.case-panel-grid{margin-bottom:22px}
+.case-panel-content .case-panel-actions{display:grid;justify-content:stretch;gap:5px;align-items:start;margin:0;padding:0}
+.case-panel-content .case-lab-link{width:100%}
+.case-panel-content .case-discuss-link{min-height:38px}
+.case-panel{scroll-margin-top:90px}
+@media(max-width:720px){.case-panel-grid{margin-bottom:16px}.case-panel-content .case-discuss-link{min-height:44px}}
