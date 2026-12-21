@@ -42,8 +42,8 @@ const server=http.createServer((req,res)=>{
    }
   }
   await page.setViewportSize({width:1440,height:1000});
-  await page.locator('.run-sample').click();assert.equal(await page.locator('[data-total="valid"]').innerText(),'3');assert.equal(await page.locator('[data-total="issues"]').innerText(),'3');
-  await page.locator('[data-filter="issues"]').click();assert.equal(await page.locator('.sample-table tbody tr:visible').count(),3);await page.locator('.reset-sample').click();
+  await page.locator('.run-sample').click();assert.equal(await page.locator('[data-total="valid"]').innerText(),'3');assert.equal(await page.locator('[data-total="issues"]').innerText(),'4');
+  await page.locator('[data-filter="issues"]').click();assert.equal(await page.locator('.sample-table tbody tr:visible').count(),4);await page.locator('.reset-sample').click();
   await tabs.nth(0).click();await page.locator('#applications').scrollIntoViewIfNeeded();
   console.log('Homepage',lang||'en',': 8 visual cases, disclosure, keyboard, four responsive widths, links, sales validation and filtering passed');
  }
