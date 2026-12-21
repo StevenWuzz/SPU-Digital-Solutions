@@ -785,3 +785,12 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
 .case-panel-content .case-discuss-link{min-height:38px}
 .case-panel{scroll-margin-top:90px}
 @media(max-width:720px){.case-panel-grid{margin-bottom:16px}.case-panel-content .case-discuss-link{min-height:44px}}
+
+/* Contact channels share the same clear hierarchy and touch target. */
+.direct-contact{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;padding:0;border:0;background:transparent}
+.contact-choice{display:grid;gap:6px;padding:19px 20px;border:1px solid #82908c;background:#202925eF;color:#f4f7f5;text-decoration:none;min-width:0;transition:background .2s,border-color .2s}
+.contact-choice:hover,.contact-choice:focus-visible{background:#2b3a32;border-color:#b6d2bf}
+.contact-choice-label{font:11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#bbd5c6}
+.contact-choice strong{font-size:clamp(17px,1.5vw,21px);font-weight:500;overflow-wrap:anywhere}
+.contact-choice span:last-child{color:#d6dfda;font-size:14px;line-height:1.45}
+@media(max-width:720px){.direct-contact{padding:0}.contact-choice{padding:17px 18px}}
