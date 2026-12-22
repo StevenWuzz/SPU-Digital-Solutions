@@ -28,3 +28,10 @@
 @media(prefers-reduced-motion:reduce){.cinematic-stage{position:relative;height:340px;margin-bottom:0}.cinema-chapter{min-height:0;padding:45px 0 60px}.scene-meta{top:20px}.cinema-layout{gap:35px}.cinematic .cinema-top{flex-wrap:wrap}.cinema-shade{background:#16191d40}.cinema-footer{bottom:16px}}
 
 .credential-logo[hidden]{display:none!important}
+
+/* Introduce the division and provide a direct route to the main company site. */
+.cinema-intro p{margin:0;max-width:none}
+.parent-site-link{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:14px;line-height:1.4;margin-top:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bccdc1}
+.parent-site-link:hover{text-decoration-color:#fff}
+.parent-site-link:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@media(max-width:760px){.parent-site-link{min-height:44px;margin-top:8px}}
