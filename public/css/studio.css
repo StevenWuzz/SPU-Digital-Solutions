@@ -794,3 +794,84 @@ details[open] .capability-detail { animation: studio-enter .38s var(--ease) both
 .contact-choice strong{font-size:clamp(17px,1.5vw,21px);font-weight:500;overflow-wrap:anywhere}
 .contact-choice span:last-child{color:#d6dfda;font-size:14px;line-height:1.45}
 @media(max-width:720px){.direct-contact{padding:0}.contact-choice{padding:17px 18px}}
+
+/* Motion supports the meaning of the illustration. Graphic panels keep their
+   shape and numerical values; only the active process and the connections move. */
+.op-showcase .op-scan{display:none}
+.op-showcase .op-card{filter:drop-shadow(3px 5px 0 #171d22);transition:stroke .35s,filter .35s}
+.op-showcase[data-motion="on"][data-phase="0"] [data-op-node="0"] .op-card,
+.op-showcase[data-motion="on"][data-phase="1"] [data-op-node="1"] .op-card,
+.op-showcase[data-motion="on"][data-phase="2"] [data-op-node="1"] .op-card,
+.op-showcase[data-motion="on"][data-phase="3"] [data-op-node="3"] .op-card{
+  filter:drop-shadow(4px 6px 0 #152128) drop-shadow(0 0 5px #87b6a344);
+}
+.op-showcase .op-sequence{stroke-dasharray:645;stroke-dashoffset:0}
+.op-showcase[data-motion="on"] .op-sequence{stroke-dashoffset:645;transition:stroke-dashoffset .8s var(--ease);stroke:#c0dfd2}
+.op-showcase[data-motion="on"][data-phase="1"] .op-sequence{stroke-dashoffset:430}
+.op-showcase[data-motion="on"][data-phase="2"] .op-sequence{stroke-dashoffset:215}
+.op-showcase[data-motion="on"][data-phase="3"] .op-sequence{stroke-dashoffset:0}
+.op-showcase .op-step-box{filter:drop-shadow(2px 3px 0 #141b1f)}
+.op-showcase .op-signal,.op-showcase .op-packet,.op-showcase .op-detail-trace{animation:none}
+.op-showcase.is-playing .op-signal,.op-showcase.is-playing .op-packet,.op-showcase.is-playing .op-detail-trace{animation:none}
+.op-showcase[data-motion="on"] .op-signal{opacity:.2}
+.op-showcase[data-motion="on"][data-phase="0"] .op-signal[data-transfer="input"],
+.op-showcase[data-motion="on"][data-phase="3"] .op-signal[data-transfer="output"]{opacity:.85;stroke:#d2e9df}
+.op-showcase.is-playing[data-phase="0"] .op-signal[data-transfer="input"],
+.op-showcase.is-playing[data-phase="3"] .op-signal[data-transfer="output"]{animation:op-signal 1.15s linear 1}
+.op-showcase.is-playing[data-phase="0"] .packet-0,
+.op-showcase.is-playing[data-phase="3"] .packet-1{animation:op-packet 1.45s ease-in-out 1}
+.op-showcase[data-motion="on"] .study-3 .op-detail-bar{transform:none!important;opacity:1!important}
+.op-showcase .study-3 .op-detail-trace{stroke-dasharray:none}
+.op-showcase[data-motion="off"] .op-sequence{stroke-dashoffset:0}
+
+/* A single read-through for each sample; no cycling numbers or moving text. */
+@media(prefers-reduced-motion:no-preference){
+  .case-panel.panel-animate .case-flow-step:not(:last-child)::after{
+    transform-origin:top;animation:case-route .48s .12s var(--ease) both;
+  }
+  .case-panel.panel-animate .case-flow-step:nth-child(2)::after{animation-delay:.42s}
+  .case-panel.panel-animate .case-flow-step .case-flow-dot{animation:case-node .48s .08s var(--ease) both}
+  .case-panel.panel-animate .case-flow-step:nth-child(2) .case-flow-dot{animation-delay:.36s}
+  .case-panel.panel-animate .case-flow-step:nth-child(3) .case-flow-dot{animation-delay:.64s}
+  .case-panel.panel-animate .case-result{animation:case-result-arrive .65s .3s var(--ease) both}
+  .case-panel.panel-animate .case-time-track{background:linear-gradient(#8dc6ac,#8dc6ac) left center/100% 100% no-repeat;animation:case-time-fill .65s .15s var(--ease) both}
+  .case-panel.panel-animate .case-check-row{animation:case-reveal .45s var(--ease) both}
+  .case-panel.panel-animate .case-check-row:nth-of-type(2){animation-delay:.10s}
+  .case-panel.panel-animate .case-check-row:nth-of-type(3){animation-delay:.20s}
+  .case-panel.panel-animate .case-check-row:nth-of-type(4){animation-delay:.30s}
+  @keyframes case-route{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes case-node{from{box-shadow:0 0 0 0 #648d7966}to{box-shadow:0 0 0 5px #648d7900}}
+  @keyframes case-time-fill{from{background-size:0 100%}to{background-size:100% 100%}}
+  @keyframes case-result-arrive{
+    from{opacity:.65;transform:translateY(7px);box-shadow:0 0 0 4px #a3ccb63b}
+    to{opacity:1;transform:none;box-shadow:0 0 0 0 #a3ccb600}
+  }
+
+  /* Validation remains synchronous; this is a one-time visual confirmation of
+     the actual calculated results, not a simulated delay or progress claim. */
+  .lab-instrument[data-lab-state="complete"] .lab-pipe-node rect{animation:lab-confirm .65s var(--ease) both}
+  .lab-instrument[data-lab-state="complete"] .lab-pipe-node:nth-of-type(2) rect{animation-delay:.16s}
+  .lab-instrument[data-lab-state="complete"] .lab-pipe-node:nth-of-type(3) rect{animation-delay:.36s}
+  .sample-console.is-validated tr[data-result] .sample-result{animation:result-in .45s var(--ease) both}
+  .sample-console.is-validated tr:nth-child(2) .sample-result{animation-delay:.05s}
+  .sample-console.is-validated tr:nth-child(3) .sample-result{animation-delay:.10s}
+  .sample-console.is-validated tr:nth-child(4) .sample-result{animation-delay:.15s}
+  .sample-console.is-validated tr:nth-child(5) .sample-result{animation-delay:.20s}
+  .sample-console.is-validated tr:nth-child(6) .sample-result{animation-delay:.25s}
+  .sample-console.is-validated tr:nth-child(7) .sample-result{animation-delay:.30s}
+  @keyframes lab-confirm{from{stroke:#7d8992}45%{stroke:#c9e8d9;fill:#52675e}to{stroke:#d7e1e8;fill:#46545e}}
+
+  /* Modest depth in decorative artwork only, never the readable figures. */
+  .delivery-box{filter:drop-shadow(4px 5px 0 #aeb9b84d)}
+  .delivery-graphic.is-current .delivery-box{stroke:#557a68;transition:stroke .35s}
+  .contact-field{transform:perspective(1200px) translateX(calc(var(--contact-offset,0)*18px)) rotateY(calc(var(--contact-offset,0)*-3deg));transform-origin:right center}
+  .contact-node{opacity:calc(.25 + var(--contact-progress,1)*.75)}
+  .contact-choice{transition:background .2s,border-color .2s,box-shadow .25s,translate .25s}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .contact-choice:hover{translate:0 -2px;box-shadow:0 6px 16px #0b18144d}
+}
+@media(prefers-reduced-motion:reduce){
+  .op-showcase .op-sequence{stroke-dashoffset:0!important}
+  .contact-field{transform:none}
+}

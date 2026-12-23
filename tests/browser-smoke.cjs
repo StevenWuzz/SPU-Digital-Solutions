@@ -15,6 +15,56 @@ const server=http.createServer((req,res)=>{
  await context.route('https://www.spu.co.id/**',r=>r.abort()); // external credential images not part of lab test
  const page=await context.newPage(),errors=[];
  const watch=p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|Refused to/.test(m.text()))errors.push(m.text());});};watch(page);
+ // Exercise real canvas sizing and scroll progress with normal motion enabled,
+ // including the wide desktop and short-landscape dimensions that exposed the bug.
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ for(const lang of ['', '/id']){
+  await page.goto(url+lang+'/');
+  for(const [width,height] of [[390,844],[844,390],[1440,900],[2048,1074],[3440,1440]]){
+   await page.setViewportSize({width,height});
+   for(const progress of [0,.35,.71,1]){
+    await page.evaluate(p=>{
+     const story=document.querySelector('#system-story'),stage=document.querySelector('.cinematic-stage');
+     const start=story.getBoundingClientRect().top+scrollY;
+     window.scrollTo({top:start+p*(story.offsetHeight-stage.getBoundingClientRect().height),behavior:'instant'});
+    },progress);
+    await page.waitForFunction(p=>{
+     const track=document.querySelector('.cinema-track i'),v=Number(track.style.transform.match(/scaleX\(([^)]+)\)/)?.[1]);
+     return Math.abs(v-p)<.012;
+    },progress);
+    const canvas=await page.locator('#cinema').evaluate(el=>{
+     const r=el.getBoundingClientRect(),ctx=el.getContext('2d');
+     const pixel=ctx.getImageData(Math.floor(el.width/2),Math.floor(el.height/2),1,1).data;
+     return {w:r.width,h:r.height,bw:el.width,bh:el.height,pixel:[...pixel],overflow:document.documentElement.scrollWidth>innerWidth+1};
+    });
+    assert.equal(canvas.overflow,false);
+    assert(Math.abs(canvas.w-width)<1&&Math.abs(canvas.h-height)<1,JSON.stringify(canvas));
+    assert(Math.abs(canvas.bw/canvas.w-canvas.bh/canvas.h)<.005,JSON.stringify(canvas));
+    assert(canvas.bw*canvas.bh<=5e6+5000);
+    assert(canvas.pixel[3]===255&&canvas.pixel.slice(0,3).some(v=>v>0));
+   }
+  }
+  await page.setViewportSize({width:1440,height:900});
+  const stage=page.locator('[data-capability-stage]');
+  await stage.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('[data-capability-stage]').classList.contains('is-playing'));
+  await stage.locator('[data-op-play]').click();
+  const phase=await stage.getAttribute('data-phase');
+  await page.waitForTimeout(2300);
+  assert.equal(await stage.getAttribute('data-phase'),phase);
+  await stage.locator('[data-op-replay]').click();assert.equal(await stage.getAttribute('data-phase'),'0');
+  await stage.locator('[data-op-play]').click();
+  await page.locator('[data-scenario="1"]').click();
+  await page.locator('[data-panel="1"] .case-visual').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('[data-panel="1"]').classList.contains('panel-animate'));
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>document.querySelector('[data-capability-stage]').dataset.motion==='off');
+  assert.equal(await stage.locator('.op-controls').isVisible(),false);
+  assert.equal(await page.locator('[data-panel="1"]').evaluate(el=>el.classList.contains('panel-animate')),false);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+ }
+ await page.emulateMedia({reducedMotion:'reduce'});
+ console.log('Cinema: both languages, five responsive sizes, scroll phases, capability pause/replay, case entry and reduced motion passed');
  for(const lang of ['', '/id']){
   await page.goto(url+lang+'/');await page.locator('.scenario-switch').waitFor();
   const tabs=page.locator('[data-scenario]');assert.equal(await tabs.count(),8);

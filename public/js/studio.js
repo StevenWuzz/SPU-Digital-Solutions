@@ -14,7 +14,11 @@
     const controls = capStage.querySelector('.op-controls');
     const play = controls.querySelector('[data-op-play]');
     const replay = controls.querySelector('[data-op-replay]');
-    let active = 0, phase = 0, timer = 0, visible = false, playing = !motion.matches;
+    let active = 0, phase = 0, timer = 0, visible = !('IntersectionObserver' in window), playing = !motion.matches;
+    // The two arrows in every illustration connect input -> processing -> output.
+    views.forEach(view => {
+      view.querySelectorAll('.op-signal').forEach((edge, i) => { edge.dataset.transfer = i === 0 ? 'input' : 'output'; });
+    });
     function setPhase(n) {
       phase = n;
       capStage.dataset.phase = String(n);
@@ -64,6 +68,26 @@
     const tabs = Array.from(workflow.querySelectorAll('[data-scenario]'));
     const panels = Array.from(workflow.querySelectorAll('[data-panel]'));
     let activeIndex = -1;
+    let panelObserver;
+    function animatePanel(panel) {
+      panelObserver?.disconnect();
+      if (motion.matches) return;
+      const visual = panel.querySelector('.case-visual');
+      if (!visual || !('IntersectionObserver' in window)) {
+        panel.classList.add('panel-animate');
+        return;
+      }
+      // A long mobile case may never fit in the viewport. Observe its visual,
+      // rather than waiting for a fraction of the entire use-case section.
+      const observer = new IntersectionObserver(entries => {
+        if (!motion.matches && !panel.hidden && entries.some(entry => entry.isIntersecting)) {
+          panel.classList.add('panel-animate');
+          observer.disconnect();
+        }
+      }, { threshold: .08 });
+      panelObserver = observer;
+      observer.observe(visual);
+    }
 
     function selectScenario(index, animate) {
       if (index === activeIndex) return;
@@ -73,8 +97,9 @@
         tab.tabIndex = selected ? 0 : -1;
         tab.setAttribute('aria-selected', String(selected));
         panels[position].hidden = !selected;
-        panels[position].classList.toggle('panel-animate', selected && animate && !motion.matches);
+        panels[position].classList.remove('panel-animate');
       });
+      if (animate) animatePanel(panels[index]);
     }
 
     switcher.setAttribute('role', 'tablist');
@@ -103,17 +128,14 @@
       tabs[next].focus();
     });
 
-    selectScenario(0, false);
+    selectScenario(0, true);
     workflow.classList.add('is-active');
     switcher.hidden = false;
-    if (!motion.matches && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        panels[activeIndex].classList.add('panel-animate');
-        observer.disconnect();
-      }, { threshold: .25 });
-      observer.observe(workflow);
-    }
+    motion.addEventListener('change', () => {
+      panelObserver?.disconnect();
+      panels[activeIndex].classList.remove('panel-animate');
+      if (!motion.matches) animatePanel(panels[activeIndex]);
+    });
   }
 
   if (consolePanel) {
@@ -207,7 +229,7 @@
         entries.unobserve(target);
       });
     }, { threshold: .12 });
-    document.querySelectorAll('[data-enter]').forEach(element => entries.observe(element));
+    document.querySelectorAll('[data-enter], .record-link, .delivery li, .contact-choice').forEach(element => entries.observe(element));
 
     const tracks = [
       { element: document.querySelector('[data-artwork]'), property: '--art-offset', from: -1, to: 1 },
@@ -229,7 +251,7 @@
         element.style.setProperty(track.property, (track.from + (track.to - track.from) * progress).toFixed(3));
         if (element.hasAttribute('data-delivery-art')) {
           element.classList.add('is-tracking');
-          element.querySelectorAll('[data-delivery-stage]').forEach((node,i) => node.classList.toggle('is-current', progress >= i / 3));
+          element.querySelectorAll('[data-delivery-stage]').forEach((node,i) => node.classList.toggle('is-current', progress >= (81 + 334 * i) / 830));
         }
         if (element.hasAttribute('data-contact-art')) element.style.setProperty('--contact-progress',progress.toFixed(3));
       });
@@ -247,7 +269,18 @@
     tracks.forEach(({ element }) => trackObserver.observe(element));
     window.addEventListener('scroll', scheduleTracks, { passive: true });
     window.addEventListener('resize', scheduleTracks, { passive: true });
-    motion.addEventListener('change', scheduleTracks);
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        tracks.forEach(({ element, property }) => {
+          element.style.removeProperty(property);
+          element.style.removeProperty('--contact-progress');
+          element.classList.remove('is-tracking');
+          element.querySelectorAll('.is-current').forEach(node => node.classList.remove('is-current'));
+        });
+      } else scheduleTracks();
+    });
   }
 })();
 
