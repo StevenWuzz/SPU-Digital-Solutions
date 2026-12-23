@@ -13,7 +13,7 @@
 
 /* Cinematic introduction. One continuous scroll controlled camera. */
 .cinematic{position:relative;isolation:isolate;background:#15181b;color:white;overflow:clip}
-.cinematic-stage{position:sticky;top:0;height:100svh;min-height:440px;margin-bottom:-100svh;z-index:-1;overflow:hidden;background:#181c20}
+.cinematic-stage{position:sticky;top:0;height:100svh;min-height:0;margin-bottom:-100svh;z-index:-1;overflow:hidden;background:#181c20}
 #cinema{width:100%;height:100%;display:block;position:absolute;inset:0}
 .cinema-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,18,.77),rgba(13,15,18,.08) 76%),linear-gradient(0deg,rgba(12,14,16,.70),transparent 46%,rgba(12,14,16,.36));pointer-events:none}
 .scene-meta,.cinema-footer{position:absolute;left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;gap:16px;color:#e0e2e4;font:10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;z-index:1}
@@ -35,3 +35,10 @@
 .parent-site-link:hover{text-decoration-color:#fff}
 .parent-site-link:focus-visible{outline:2px solid #fff;outline-offset:5px}
 @media(max-width:760px){.parent-site-link{min-height:44px;margin-top:8px}}
+
+/* Chapter typography follows the scroll story without altering the canvas geometry. */
+@media(prefers-reduced-motion:no-preference){
+  .story-bottom[data-chapter-entered] h2{animation:chapter-arrival .8s var(--ease) both}
+  .story-bottom[data-chapter-entered] p{animation:chapter-arrival .8s .1s var(--ease) both}
+  @keyframes chapter-arrival{from{opacity:.55;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
